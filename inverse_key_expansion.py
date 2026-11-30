@@ -1,10 +1,11 @@
+from sbox import build_sbox
+
 def inverse_key_expansion(key):
 # this inverse function reverts the expanded key back to its original key
 
     sbox = build_sbox()
 
-    rcon = 
-    [
+    rcon = [
         0x01, 0x02, 0x04, 0x08, 0x10,
         0x20, 0x40, 0x80, 0x1B, 0x36
     ]
@@ -16,10 +17,13 @@ def inverse_key_expansion(key):
         temp = words[i - 1].copy()
 
         if i % 4 == 0:
+            # RotWord
             temp = temp[1:] + temp[:1]
 
+            # SubWord
             temp = [sbox[b >> 4][b & 0x0F] for b in temp]
 
+            #Rcon
             temp[0] = temp[0] ^ rcon[i // 4 - 1]
 
         new_word = [

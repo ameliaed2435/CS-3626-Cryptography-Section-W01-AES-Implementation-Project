@@ -1,3 +1,5 @@
+from sbox import apply_sbox
+
 def inverse_sbox(old_state, sbox):
 # this inverse function reverses the S-box substitutions back to their original state
     rows, cols = 16, 16

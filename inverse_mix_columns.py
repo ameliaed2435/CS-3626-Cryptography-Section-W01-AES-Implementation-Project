@@ -1,13 +1,15 @@
+from sbox import multiply_galois
+from MixColumns_ShiftRows import aes_modulus
+
+inverse_mix_columns_matrix = [
+    [0x0E, 0x0B, 0x0D, 0x09],
+    [0x09, 0x0E, 0x0B, 0x0D],
+    [0x0D, 0x09, 0x0E, 0x0B],
+    [0x0B, 0x0D, 0x09, 0x0E],
+]
+
 def inverse_mix_columns(state, m_x=aes_modulus):
 # this inverse function reverts the columns back to their original state
-    inverse_mix_columns_matrix = 
-    [
-        [0x0E, 0x0B, 0x0D, 0x09],
-        [0x09, 0x0E, 0x0B, 0x0D],
-        [0x0D, 0x09, 0x0E, 0x0B],
-        [0x0B, 0x0D, 0x09, 0x0E],
-    ]
-
     rows, cols = 4, 4
     new_state = [[0 for _ in range(cols)] for _ in range(rows)]
 
